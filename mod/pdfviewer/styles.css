@@ -1,0 +1,257 @@
+/**
+ * Custom Styles for PDF Viewer Activity Module (Light Moodle Theme)
+ *
+ * @package    mod_pdfviewer
+ * @copyright  2026 Antigravity
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
+.pdfviewer-main {
+    max-width: 1100px;
+    margin: 0 auto;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Progress bar styles */
+.pdf-progress-container {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.pdf-progress-container .progress-title {
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+}
+
+#pdf-progress-text {
+    font-size: 1rem;
+}
+
+/* Main Container (Transparent/Seamless Integration with Moodle) */
+#pdf-viewer-container {
+    position: relative;
+    background-color: transparent !important;
+    border-radius: 0px !important;
+    box-shadow: none !important;
+    overflow: visible !important; /* Let canvas shadows show fully */
+    display: flex;
+    flex-direction: column;
+    min-height: 500px;
+    border: none !important;
+}
+
+/* Viewport for PDF Page */
+#pdf-viewport {
+    position: relative;
+    flex: 1;
+    display: flex;
+    padding: 0;
+    overflow: auto;
+    background: transparent !important; /* Transparent background */
+    min-height: 400px;
+}
+
+/* Canvas styling (The PDF Page) - White card with soft shadow */
+#pdf-canvas-container {
+    position: relative;
+    transition: transform 0.2s ease;
+    margin: auto; /* Vertically and horizontally centered */
+    padding: 20px 0; /* Vertical spacing around document */
+}
+
+#pdf-canvas {
+    background-color: #ffffff !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12) !important; /* Soft card shadow */
+    display: block;
+    margin: 0 auto;
+    border-radius: 6px !important;
+    transform: translateZ(0); /* Hardware acceleration */
+    border: none !important; /* No borders */
+}
+
+/* Loading Spinner (Moodle Blue) */
+#pdf-loading-spinner {
+    position: absolute;
+    z-index: 10;
+    color: #0f6cbf !important;
+}
+
+/* Floating Navigation Arrows (Light, Soft Round Buttons) */
+#pdf-nav-arrows {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    transform: translateY(-50%);
+    display: flex;
+    justify-content: space-between;
+    padding: 0 10px;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.nav-arrow {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.8) !important;
+    border: 1px solid rgba(0, 0, 0, 0.1) !important;
+    color: #495057 !important;
+    font-size: 1.1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    pointer-events: auto;
+    outline: none;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05) !important;
+}
+
+.nav-arrow:hover:not(:disabled) {
+    background-color: #0f6cbf !important; /* Moodle active blue */
+    color: #ffffff !important;
+    border-color: #0f6cbf !important;
+    transform: scale(1.05);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15) !important;
+}
+
+.nav-arrow:disabled {
+    opacity: 0;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/* Bottom Toolbar (Light Moodle Styling) */
+#pdf-toolbar {
+    background-color: #f8f9fa !important;
+    border: 1px solid #dee2e6 !important;
+    border-radius: 8px !important;
+    padding: 12px 20px !important;
+    color: #495057 !important;
+    z-index: 6;
+    margin-top: 20px !important;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.03) !important;
+}
+
+#pdf-toolbar .btn-icon {
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    background-color: #ffffff !important;
+    color: #495057 !important;
+    border: 1px solid #ced4da !important;
+}
+
+#pdf-toolbar .btn-icon:hover {
+    background-color: #e9ecef !important;
+    color: #212529 !important;
+    border-color: #adb5bd !important;
+}
+
+#pdf-toolbar .page-nav-text {
+    color: #495057 !important;
+    font-size: 0.95rem;
+    box-shadow: none !important;
+    border: 1px solid #ced4da !important;
+    background-color: #ffffff !important;
+}
+
+/* Gap configuration for toolbar buttons */
+.gap-2 {
+    gap: 0.5rem;
+}
+
+/* Fullscreen mode overrides (Switch to dark environment for viewing comfort) */
+#pdf-viewer-container:fullscreen {
+    width: 100vw !important;
+    height: 100vh !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    border-radius: 0 !important;
+    background-color: #1e1e1e !important;
+}
+
+#pdf-viewer-container:fullscreen #pdf-viewport {
+    height: calc(100vh - 72px) !important;
+    background: radial-gradient(circle, #2e2e2e 0%, #1c1c1c 100%) !important;
+}
+
+#pdf-viewer-container:fullscreen #pdf-canvas-container {
+    padding: 20px 0 !important;
+}
+
+#pdf-viewer-container:fullscreen #pdf-toolbar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: rgba(25, 25, 25, 0.95) !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 0 !important;
+    margin-top: 0 !important;
+}
+
+#pdf-viewer-container:fullscreen #pdf-toolbar .btn-icon {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+}
+
+#pdf-viewer-container:fullscreen #pdf-toolbar .btn-icon:hover {
+    background-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+#pdf-viewer-container:fullscreen #pdf-toolbar .page-nav-text {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+}
+
+#pdf-viewer-container:fullscreen .nav-arrow {
+    background-color: rgba(0, 0, 0, 0.5) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    color: #ffffff !important;
+}
+
+#pdf-viewer-container:fullscreen .nav-arrow:hover {
+    background-color: rgba(255, 255, 255, 0.9) !important;
+    color: #111111 !important;
+}
+
+/* Responsive Rules */
+@media (max-width: 768px) {
+    #pdf-nav-arrows {
+        display: none; /* Hide floating arrows on mobile, swipe is preferred */
+    }
+
+    #pdf-viewport {
+        padding: 10px 0;
+        min-height: 300px;
+    }
+
+    #pdf-toolbar {
+        padding: 10px 15px !important;
+        flex-wrap: wrap;
+        justify-content: center !important;
+        gap: 10px;
+    }
+
+    #pdf-toolbar .toolbar-left,
+    #pdf-toolbar .toolbar-center,
+    #pdf-toolbar .toolbar-right {
+        flex: 1 1 100%;
+        text-align: center;
+        display: flex;
+        justify-content: center;
+    }
+}

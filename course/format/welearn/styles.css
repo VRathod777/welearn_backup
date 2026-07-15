@@ -1,0 +1,218 @@
+/* Stylesheet for WeLearn Clean UI Course Format */
+
+.welearn-course-view {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: #334155;
+    margin-top: 15px;
+}
+
+/* Card styling */
+.welearn-course-card {
+    border-radius: 12px !important;
+    background-color: #ffffff !important;
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05) !important;
+    border: 1px solid #e2e8f0 !important;
+}
+
+.welearn-course-image-wrapper {
+    height: 200px;
+    border: 1px solid #e2e8f0;
+    box-shadow: inset 0 2px 4px 0 rgb(0 0 0 / 0.06);
+    background-color: #f8fafc;
+}
+
+.welearn-course-image {
+    object-fit: cover;
+}
+
+.welearn-course-title {
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: #0f172a;
+    letter-spacing: -0.02em;
+}
+
+.welearn-section-subtitle {
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #475569;
+}
+
+.welearn-course-summary {
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: #64748b;
+}
+
+.welearn-meta-item {
+    font-weight: 500;
+    color: #64748b;
+    margin-right: 1.5rem;
+    display: inline-flex;
+    align-items: center;
+}
+
+.welearn-meta-item i {
+    color: #94a3b8;
+    margin-right: 0.35rem;
+}
+
+.welearn-meta-item.hover-primary:hover {
+    color: #2563eb !important;
+}
+
+.welearn-meta-item.hover-primary:hover i {
+    color: #2563eb !important;
+}
+
+/* Share button hover */
+.welearn-share-btn {
+    transition: all 0.2s ease-in-out;
+}
+.welearn-share-btn:hover {
+    background-color: #bae6fd !important;
+    transform: scale(1.05);
+}
+
+/* Modules Card */
+.welearn-modules-card {
+    border-radius: 12px !important;
+    background-color: #ffffff !important;
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05) !important;
+    border: 1px solid #e2e8f0 !important;
+}
+
+.welearn-modules-header {
+    background-color: #f8fafc !important;
+}
+
+.welearn-modules-header h4 {
+    font-size: 1.1rem;
+    color: #0f172a;
+    letter-spacing: -0.01em;
+}
+
+.welearn-module-item {
+    transition: background-color 0.15s ease-in-out;
+}
+
+.welearn-module-item:hover {
+    background-color: #f8fafc;
+}
+
+.welearn-module-title a {
+    color: #1e293b !important;
+    font-weight: 600;
+    transition: color 0.15s ease-in-out;
+}
+
+.welearn-module-title a:hover {
+    color: #3b82f6 !important;
+}
+
+/* Colored Icon Containers */
+.bg-primary {
+    background-color: #3b82f6 !important; /* blue for url/links */
+}
+
+.bg-danger {
+    background-color: #ef4444 !important; /* red for pdfs/files */
+}
+
+.bg-success {
+    background-color: #10b981 !important; /* green for forums */
+}
+
+.bg-warning {
+    background-color: #f59e0b !important; /* orange for quizzes */
+}
+
+.bg-info {
+    background-color: #06b6d4 !important; /* cyan for pages/books */
+}
+
+.bg-secondary {
+    background-color: #64748b !important; /* gray for other */
+}
+
+/* Completion status */
+.welearn-status-icon i {
+    vertical-align: middle;
+}
+
+.welearn-status-icon .fa-check-circle {
+    color: #10b981 !important;
+}
+
+.welearn-status-icon .fa-file {
+    color: #f59e0b !important;
+}
+
+.welearn-status-icon .fa-clock {
+    color: #f59e0b !important;
+}
+
+/* Trophy/medal icon */
+.fa-medal {
+    color: #94a3b8 !important;
+}
+.fa-medal:hover {
+    color: #e2e8f0 !important;
+}
+
+/* Editing / Drag and Drop styles */
+.cursor-grab {
+    cursor: grab;
+}
+.cursor-grab:active {
+    cursor: grabbing;
+}
+.welearn-drag-handle {
+    opacity: 0.5;
+    transition: opacity 0.15s ease-in-out;
+}
+.welearn-drag-handle:hover {
+    opacity: 1;
+    color: #3b82f6 !important;
+}
+.welearn-section-wrapper.dragging {
+    opacity: 0.5;
+    border: 2px dashed #3b82f6 !important;
+}
+.welearn-module-item.dragging {
+    opacity: 0.5;
+    border: 2px dashed #3b82f6 !important;
+}
+.welearn-section-cmcontrols .action-menu .dropdown-toggle {
+    border-radius: 20px;
+    padding: 6px 16px;
+    font-weight: 600;
+}
+.welearn-add-section-container .action-menu .dropdown-toggle {
+    border-radius: 20px;
+    padding: 6px 16px;
+    font-weight: 600;
+}
+/* Ensure standard moodle editor dropdown menus don't wrap badly */
+.cm_action_menu .dropdown-menu,
+.section_action_menu .dropdown-menu {
+    border-radius: 8px;
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    border: 1px solid #e2e8f0;
+}
+
+/* Incomplete check status outline */
+.welearn-status-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.welearn-status-icon .fa-circle-o {
+    color: #cbd5e1 !important;
+    transition: color 0.15s ease-in-out;
+}
+.welearn-status-icon:hover .fa-circle-o {
+    color: #94a3b8 !important;
+}

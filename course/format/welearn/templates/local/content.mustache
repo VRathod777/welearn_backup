@@ -1,0 +1,324 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template format_welearn/local/content
+
+    Displays the complete clean UI course format for WeLearn.
+
+    Example context (json):
+    {
+        "course_fullname": "Environmental Management System",
+        "course_summary": "No information provided.",
+        "course_image_url": "https://example.com/image.png",
+        "course_code": "115",
+        "progress": 25,
+        "is_progress_active": true,
+        "reviews_count": 3,
+        "discussion_url": "#",
+        "share_url": "#"
+    }
+}}
+<div class="welearn-course-view container-fluid p-0" id="course-format-{{uniqid}}">
+    <!-- Course Info Card at the top -->
+    <div class="card welearn-course-card mb-4 border-0 shadow-sm">
+        <div class="card-body p-4">
+            <div class="row align-items-stretch">
+                <!-- Course image column -->
+                <div class="col-12 col-md-4 mb-3 mb-md-0 d-flex align-items-center">
+                    <div class="welearn-course-image-wrapper w-100 rounded overflow-hidden">
+                        <img src="{{course_image_url}}" alt="{{course_fullname}}" class="welearn-course-image img-fluid w-100 h-100">
+                    </div>
+                </div>
+                
+                <!-- Course details column -->
+                <div class="col-12 col-md-8 d-flex flex-column justify-content-between">
+                    <div>
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <h2 class="welearn-course-title mb-0 font-weight-bold">{{course_fullname}}</h2>
+                            <a href="#" class="welearn-share-btn btn rounded-circle d-flex align-items-center justify-content-center text-primary" title="Share" style="width: 38px; height: 38px; background-color: #e0f2fe; border: none;" onclick="navigator.clipboard.writeText(window.location.href); var btn = this; var icon = btn.innerHTML; btn.innerHTML = '<i class=\'fa fa-check text-success\'></i>'; setTimeout(function(){ btn.innerHTML = icon; }, 2000); return false;">
+                                <i class="fa fa-share text-primary" style="font-size: 1.1rem;"></i>
+                            </a>
+                        </div>
+                        
+                        <div class="welearn-about-section mb-3">
+                            <h5 class="welearn-section-subtitle mb-1 font-weight-bold text-dark">About the course</h5>
+                            <p class="welearn-course-summary text-muted mb-0">
+                                {{#course_summary}}
+                                    {{course_summary}}
+                                {{/course_summary}}
+                                {{^course_summary}}
+                                    No information provided.
+                                {{/course_summary}}
+                            </p>
+                        </div>
+                        
+                        <div class="welearn-meta-info-row d-flex flex-wrap align-items-center text-secondary mb-3" style="font-size: 0.85rem;">
+                            <span class="welearn-meta-item mr-3"><i class="fa fa-barcode mr-1"></i>Code: {{course_code}}</span>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        {{#is_progress_active}}
+                        <div class="welearn-progress-container mb-3 p-3 rounded" style="background-color: #f8fafc; border: 1px solid #f1f5f9;">
+                            <div class="d-flex justify-content-between align-items-center mb-2" style="font-size: 0.85rem;">
+                                <span class="text-secondary font-weight-bold">In Progress</span>
+                                <span class="font-weight-bold text-dark">{{progress}} %</span>
+                            </div>
+                            <div class="progress welearn-progress-bar-wrapper bg-light" style="height: 10px; border-radius: 5px; overflow: hidden;">
+                                <div class="progress-bar bg-warning" role="progressbar" style="width: {{progress}}%;" aria-valuenow="{{progress}}" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+                        {{/is_progress_active}}
+                        
+                        {{#reviews_count}}
+                        <div class="welearn-footer-row d-flex justify-content-between align-items-center pt-3 border-top border-light">
+                            <div class="welearn-reviews font-weight-bold" style="font-size: 0.875rem;">
+                                Reviews : 
+                                {{#stars}}
+                                    <i class="fa {{icon}}"></i>
+                                {{/stars}}
+                                <span class="text-secondary ml-1">({{reviews_count}})</span>
+                            </div>
+                            {{#has_badges}}
+                            <div class="welearn-badge-wrapper text-secondary">
+                                <i class="fa fa-medal fa-lg text-secondary" title="Badge available"></i>
+                            </div>
+                            {{/has_badges}}
+                        </div>
+                        {{/reviews_count}}
+                        {{^reviews_count}}
+                            {{#has_badges}}
+                            <div class="welearn-footer-row d-flex justify-content-end align-items-center pt-3 border-top border-light">
+                                <div class="welearn-badge-wrapper text-secondary">
+                                    <i class="fa fa-medal fa-lg text-secondary" title="Badge available"></i>
+                                </div>
+                            </div>
+                            {{/has_badges}}
+                        {{/reviews_count}}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modules List Card at the bottom -->
+    <div class="card welearn-modules-card border-0 shadow-sm rounded-lg overflow-hidden">
+        <div class="card-header welearn-modules-header bg-light py-3 px-4" style="border-bottom: 1px solid #f1f5f9;">
+            <h4 class="mb-0 font-weight-bold text-dark" style="font-size: 1.15rem;">Modules</h4>
+        </div>
+        <div class="card-body p-0">
+            <ul class="welearn-modules-list list-unstyled m-0" data-for="course_sectionlist">
+                {{#sections}}
+                    {{#editing}}
+                        <li class="welearn-section-wrapper section course-section main border-bottom"
+                            id="section-{{num}}"
+                            data-sectionid="{{num}}"
+                            data-sectionreturnid="{{sectionreturnid}}"
+                            data-for="section"
+                            data-id="{{id}}"
+                            data-number="{{num}}">
+                            
+                            <!-- Section Title and Edit Actions -->
+                            <div class="welearn-section-title-bar py-3 px-4 bg-light border-bottom d-flex justify-content-between align-items-center"
+                                 style="background-color: #f8fafc !important;"
+                                 data-for="section_title"
+                                 data-id="{{id}}"
+                                 data-number="{{num}}">
+                                <h5 class="mb-0 text-dark font-weight-bold" style="font-size: 0.9rem; letter-spacing: 0.03em; text-transform: uppercase;">
+                                    {{#section_title_display}}{{section_title_display}}{{/section_title_display}}
+                                    {{^section_title_display}}{{title}}{{/section_title_display}}
+                                </h5>
+                                {{#controlmenu}}
+                                    {{#hasmenu}}
+                                    <div class="section_action_menu" data-sectionid="{{id}}">
+                                        {{{menu}}}
+                                    </div>
+                                    {{/hasmenu}}
+                                {{/controlmenu}}
+                            </div>
+                            
+                            <!-- Course Modules (CMS) List -->
+                            <ul class="welearn-activities-container list-unstyled p-0 m-0" data-for="cmlist" data-id="{{id}}">
+                                {{#cms}}
+                                <li class="welearn-module-item activity activity-wrapper {{#modstealth}}hiddenactivity{{/modstealth}} d-flex align-items-center py-3 px-4 border-bottom"
+                                    style="border-color: #f1f5f9 !important;"
+                                    id="module-{{id}}"
+                                    data-for="cmitem"
+                                    data-id="{{id}}"
+                                    data-activityname="{{name}}">
+                                    
+                                    <!-- Drag Handle -->
+                                    <div class="welearn-drag-handle me-3 text-muted align-self-center cursor-grab" title="Drag to reorder">
+                                        <i class="fa fa-arrows-alt"></i>
+                                    </div>
+
+                                    <!-- Left: Native Moodle Activity Icon inside a clean circle -->
+                                    <div class="welearn-module-icon-container me-3 d-flex align-items-center justify-content-center bg-light rounded-circle shadow-sm flex-shrink-0" style="width: 44px; height: 44px; border: 1px solid #f1f5f9;">
+                                        <img src="{{icon_url}}" alt="{{modname}}" style="width: 24px; height: 24px; object-fit: contain;">
+                                    </div>
+                                    
+                                    <!-- Middle: Title and description -->
+                                    <div class="welearn-module-info flex-grow-1">
+                                        <h5 class="welearn-module-title mb-0 font-weight-bold" style="font-size: 0.95rem;">
+                                            <a href="{{url}}" class="text-dark text-decoration-none hover-primary">{{{name}}}</a>
+                                        </h5>
+                                        {{#description}}
+                                        <div class="welearn-module-desc text-muted mt-1" style="font-size: 0.85rem; line-height: 1.4;">{{description}}</div>
+                                        {{/description}}
+                                    </div>
+                                    
+                                    <!-- Right: Time estimate, Completion status, and Actions -->
+                                    <div class="welearn-module-status d-flex align-items-center gap-3 ms-2">
+                                        {{#time_estimate}}
+                                        <span class="welearn-time-estimate text-secondary font-weight-bold py-1 px-2 rounded" style="font-size: 0.8rem; background-color: #f1f5f9; white-space: nowrap;">{{time_estimate}}</span>
+                                        {{/time_estimate}}
+                                        
+                                        {{#has_completion}}
+                                            {{#is_complete}}
+                                            <div class="welearn-status-icon text-success" title="Completed">
+                                                <i class="fa fa-check-circle text-success fa-2x" style="font-size: 1.6rem;"></i>
+                                            </div>
+                                            {{/is_complete}}
+                                            {{^is_complete}}
+                                            <div class="welearn-status-icon text-secondary" title="In Progress">
+                                                <i class="fa fa-circle-o text-muted" style="font-size: 1.3rem;"></i>
+                                            </div>
+                                            {{/is_complete}}
+                                        {{/has_completion}}
+
+                                        {{#controlmenu}}
+                                            {{#hasmenu}}
+                                            <div class="cm_action_menu actions ms-2" data-cmid="{{id}}">
+                                                {{#menu}}
+                                                    {{$ core/action_menu }}
+                                                        {{> core/action_menu }}
+                                                    {{/ core/action_menu }}
+                                                {{/menu}}
+                                            </div>
+                                            {{/hasmenu}}
+                                        {{/controlmenu}}
+                                    </div>
+                                </li>
+                                {{/cms}}
+                                {{^cms}}
+                                <li class="p-4 text-center text-muted list-unstyled border-bottom" style="border-color: #f1f5f9 !important;">
+                                    <p class="mb-0">No activities available in this section yet.</p>
+                                </li>
+                                {{/cms}}
+                            </ul>
+
+                            <!-- Add Activity Button -->
+                            <div class="welearn-section-cmcontrols p-3 bg-light text-center border-top">
+                                {{{cmcontrols}}}
+                            </div>
+                        </li>
+                    {{/editing}}
+
+                    {{^editing}}
+                        {{#has_cms}}
+                            <li class="welearn-section-wrapper mb-4 border rounded overflow-hidden shadow-sm"
+                                id="section-{{num}}"
+                                data-sectionid="{{num}}"
+                                data-sectionreturnid="{{sectionreturnid}}"
+                                data-for="section"
+                                data-id="{{id}}"
+                                data-number="{{num}}">
+                                
+                                {{#section_title_display}}
+                                <div class="welearn-section-title-bar py-3 px-4 bg-light border-bottom"
+                                     style="background-color: #f8fafc !important;"
+                                     data-for="section_title"
+                                     data-id="{{id}}"
+                                     data-number="{{num}}">
+                                    <h5 class="mb-0 text-secondary font-weight-bold" style="font-size: 0.85rem; letter-spacing: 0.05em; text-transform: uppercase;">{{section_title_display}}</h5>
+                                </div>
+                                {{/section_title_display}}
+                                
+                                <ul class="welearn-activities-container list-unstyled p-0 m-0" data-for="cmlist" data-id="{{id}}">
+                                    {{#cms}}
+                                    <li class="welearn-module-item d-flex align-items-center py-3 px-4 border-bottom"
+                                        style="border-color: #f1f5f9 !important;"
+                                        id="module-{{id}}"
+                                        data-for="cmitem"
+                                        data-id="{{id}}">
+                                        <!-- Left: Native Moodle Activity Icon inside a clean circle -->
+                                        <div class="welearn-module-icon-container me-3 d-flex align-items-center justify-content-center bg-light rounded-circle shadow-sm flex-shrink-0" style="width: 44px; height: 44px; border: 1px solid #f1f5f9;">
+                                            <img src="{{icon_url}}" alt="{{modname}}" style="width: 24px; height: 24px; object-fit: contain;">
+                                        </div>
+                                        
+                                        <!-- Middle: Title and description -->
+                                        <div class="welearn-module-info flex-grow-1">
+                                            <h5 class="welearn-module-title mb-0 font-weight-bold" style="font-size: 0.95rem;">
+                                                <a href="{{url}}" class="text-dark text-decoration-none hover-primary">{{{name}}}</a>
+                                            </h5>
+                                            {{#description}}
+                                            <div class="welearn-module-desc text-muted mt-1" style="font-size: 0.85rem; line-height: 1.4;">{{description}}</div>
+                                            {{/description}}
+                                        </div>
+                                        
+                                        <!-- Right: Time estimate & Completion status -->
+                                        <div class="welearn-module-status d-flex align-items-center gap-3 ms-2">
+                                            {{#time_estimate}}
+                                            <span class="welearn-time-estimate text-secondary font-weight-bold py-1 px-2 rounded" style="font-size: 0.8rem; background-color: #f1f5f9; white-space: nowrap;">{{time_estimate}}</span>
+                                            {{/time_estimate}}
+                                            
+                                            {{#has_completion}}
+                                                {{#is_complete}}
+                                                <div class="welearn-status-icon text-success" title="Completed">
+                                                    <i class="fa fa-check-circle text-success fa-2x" style="font-size: 1.6rem;"></i>
+                                                </div>
+                                                {{/is_complete}}
+                                                {{^is_complete}}
+                                                <div class="welearn-status-icon text-secondary" title="In Progress">
+                                                    <i class="fa fa-circle-o text-muted" style="font-size: 1.3rem;"></i>
+                                                </div>
+                                                {{/is_complete}}
+                                            {{/has_completion}}
+                                        </div>
+                                    </li>
+                                    {{/cms}}
+                                </ul>
+                            </li>
+                        {{/has_cms}}
+                    {{/editing}}
+                {{/sections}}
+                
+                {{^has_any_cms}}
+                    {{^editing}}
+                    <div class="p-5 text-center text-muted">
+                        <p class="mb-0">No modules available in this course yet.</p>
+                    </div>
+                    {{/editing}}
+                {{/has_any_cms}}
+            </ul>
+
+            {{#numsections}}
+            <div class="welearn-add-section-container text-center p-4 border-top">
+                {{$ core_courseformat/local/content/addsection}}
+                    {{> core_courseformat/local/content/addsection}}
+                {{/ core_courseformat/local/content/addsection}}
+            </div>
+            {{/numsections}}
+        </div>
+    </div>
+</div>
+
+{{#js}}
+require(['core_courseformat/local/content'], function(component) {
+    component.init('course-format-{{uniqid}}', {}, {{sectionreturn}});
+});
+{{/js}}

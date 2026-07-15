@@ -1,0 +1,99 @@
+/* ================= CHANGE SOME DEFAULT STYLES */
+
+.secondary-navigation {
+
+	padding: 0;
+	margin-bottom: 2rem !important;
+
+	.navigation {
+		border: 0;
+		padding: 0;
+		background-color: transparent;
+
+		.nav-tabs {
+			max-width: 100%;
+			background-color: transparent;
+			justify-content: flex-start !important;
+
+			@media only screen and (max-width: $wdmediumdevice) {
+				justify-content: center !important;
+			}
+		}
+	}
+
+	.moremenu {
+		margin: 1.5rem 0 1rem 0 !important;
+		height: auto !important;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem !important;
+		justify-content: flex-start !important;
+
+		.nav-item {
+			margin: 0 0.5rem 0.5rem 0 !important;
+			padding: 0 !important;
+
+			.nav-link {
+				margin: 0 !important;
+			}
+		}
+
+		> .nav-link {
+			margin: 0 0.5rem 0.5rem 0 !important;
+		}
+
+		.nav-link {
+			box-shadow: none !important;
+			height: auto !important;
+			padding: 0.6rem 1.25rem !important;
+			font-size: 0.9rem !important;
+			font-weight: 500 !important;
+			border: 1px solid rgba(0, 0, 0, 0.08) !important;
+			border-radius: 30px !important;
+			color: var(--mb2-pb-textcolor) !important;
+			background-color: rgba(0, 0, 0, 0.02) !important;
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+	
+			&:hover {
+				background-color: rgba(0, 0, 0, 0.06) !important;
+				border-color: rgba(0, 0, 0, 0.15) !important;
+				color: $linkcolor !important;
+				transform: translateY(-1px);
+			}
+
+			&.active {
+				border-color: transparent !important;
+				color: #fff !important;
+				background: linear-gradient(135deg, $linkcolor 0%, darken($linkcolor, 8%) 100%) !important;
+				box-shadow: 0 4px 10px rgba($linkcolor, 0.25) !important;
+				font-weight: var(--mb2-pb-fwbold);
+				
+				&:hover {
+					color: #fff !important;
+					background: linear-gradient(135deg, lighten($linkcolor, 3%) 0%, darken($linkcolor, 5%) 100%) !important;
+					box-shadow: 0 6px 14px rgba($linkcolor, 0.35) !important;
+				}
+			}
+		}
+
+	}
+
+	.fsmod-course & {
+
+		position: relative;
+		top: -.95rem;
+		
+		.moremenu {
+			margin: 0 !important;
+		}
+	}
+
+
+	.dropdown-menu {
+		margin-top: 1rem;
+		border-radius: .18rem;
+	}	
+}
